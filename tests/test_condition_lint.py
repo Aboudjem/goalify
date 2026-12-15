@@ -109,6 +109,18 @@ for name, cond, expected in BAD:
           f"exit={rc} failed={sorted(failed)} expected={sorted(expected)}")
 
 # --- Input handling ---
+for stdin in (False, True):
+    rc, failed, out = run("/goal " + CANONICAL, stdin=stdin)
+    check(f"complete launch line checks only the condition (stdin={stdin})",
+          rc == 0 and not failed and f"{len(CANONICAL)} characters," in out, out)
+brief = os.path.join(ROOT, "examples", "sample-brief.md")
+rc, failed, out = run(f"/goal {brief}")
+check("a path after /goal still fails and explains how to recover",
+      rc == 1 and "path-as-condition" in failed and "Do everything in" in out, out)
+check("a bare launch command still needs a condition", run("/goal")[0] == 2)
+check("a path beginning with /goal is never treated as a command",
+      "path-as-condition" in run("/goal/plan.md, done when tests pass. Stop after 5 turns.")[1])
+
 rc, failed, _ = run(CANONICAL, stdin=True)
 check("a condition can be piped in on stdin", rc == 0 and not failed, f"exit={rc}")
 rc, _, out = run("   ", stdin=True)

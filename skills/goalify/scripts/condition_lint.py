@@ -12,6 +12,7 @@ standard library only and reads nothing but its own input.
 
 Usage:
     python3 skills/goalify/scripts/condition_lint.py "<condition>"
+    python3 skills/goalify/scripts/condition_lint.py "/goal <condition>"
     echo "<condition>" | python3 skills/goalify/scripts/condition_lint.py
 
 Prints one line per rule, then a NOTE line if the condition is longer than a glance, and a NOTE
@@ -85,8 +86,8 @@ def lint(condition):
     whole_is_path = len(tokens) == 1 and bool(PATH_START_RE.match(cond))
     results.append((
         "path-as-condition", not (leads_with_path or whole_is_path),
-        "the whole condition is a path" if whole_is_path
-        else f"the condition leads with the path {tokens[0]!r}" if leads_with_path
+        "put the path inside a sentence, e.g. Do everything in <brief>, done when ... "
+        "Stop after 20 turns." if leads_with_path or whole_is_path
         else "names the brief inside a sentence, not as the condition",
     ))
 
@@ -125,6 +126,10 @@ def main(argv):
         condition = " ".join(argv[1:])
     else:
         condition = sys.stdin.read()
+    # A pasted launch line includes the command. Only its argument reaches the evaluator.
+    parts = condition.split(maxsplit=1)
+    if parts and parts[0] == "/goal":
+        condition = parts[1] if len(parts) == 2 else ""
     if not condition.strip():
         print("FAIL: no condition supplied (pass it as an argument or on stdin)")
         return 2
