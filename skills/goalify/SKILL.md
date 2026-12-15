@@ -7,7 +7,8 @@ description: >-
   takes a condition string, never a file path. Use when the user says "goalify",
   "goalify this", "goalify <task>", "/goalify <task>", "/goalify --quick <task>",
   "prep a goal", "prepare a brief for /goal", "make an md for /goal", "set up an
-  autonomous run to launch later", or wants a Codex `/goal` objective. Also
+  autonomous run to launch later", wants to hand off a big migration or refactor
+  that runs unattended until the tests pass, or wants a Codex `/goal` objective. Also
   "/goalify status" (every brief and its resume line), "/goalify verify" or
   "verify my goal" (re-run a brief's checks into a proof receipt), and
   "/goalify doctor". This skill AUTHORS those two artifacts now; it does NOT
