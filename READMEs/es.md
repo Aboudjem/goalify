@@ -266,7 +266,7 @@ Cada número de aquí sale de un comando que puedes ejecutar en un clon de este 
 
 | Afirmación                                   | Comando                                                    | Lo que imprime hoy                                                                         |
 | :------------------------------------------- | :--------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
-| Todas las suites de tests pasan              | `make test`                                                | `10/10 suites passed`, luego `460/460 checks passed`                                       |
+| Todas las suites de tests pasan              | `make test`                                                | `10/10 suites passed`, luego `465/465 checks passed`                                       |
 | El recibo dice la verdad en los dos sentidos | `make demo`, luego `python3 examples/demo/run.py --broken` | `VERDICT: VERIFIED (2/2 checks passed)`, luego `VERDICT: NOT VERIFIED (1/2 checks passed)` |
 | El plugin carga en Claude Code               | `claude plugin validate . --strict`                        | `Validation passed`                                                                        |
 | La CLI de skills encuentra el skill          | `npx -y skills@1.9.0 add . --list`                         | un skill, `goalify`                                                                        |

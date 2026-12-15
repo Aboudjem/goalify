@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [3.1.5] - 2026-12-16
+
+### Fixed
+
+- The condition linter accepts a complete `/goal` launch line and checks only its argument. A bare brief path still fails with an example of how to place it inside a sentence.
+
 ## [3.1.4] - 2026-11-17
 
 Pick your agent, install for all your projects, and shorter explanations. No behaviour change.

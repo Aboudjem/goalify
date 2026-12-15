@@ -263,7 +263,7 @@ Receipt: file:///private/tmp/goalify-demo-broken/.goal/RECEIPT-slugify-20261117-
 
 | 主張                                     | コマンド                                                    | 今日の出力                                                                                  |
 | :--------------------------------------- | :---------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| すべてのテストスイートが通る             | `make test`                                                 | `10/10 suites passed`、続いて `460/460 checks passed`                                       |
+| すべてのテストスイートが通る             | `make test`                                                 | `10/10 suites passed`、続いて `465/465 checks passed`                                       |
 | 受領書はどちらの向きでも本当のことを言う | `make demo`、続いて `python3 examples/demo/run.py --broken` | `VERDICT: VERIFIED (2/2 checks passed)`、続いて `VERDICT: NOT VERIFIED (1/2 checks passed)` |
 | プラグインが Claude Code で読み込める    | `claude plugin validate . --strict`                         | `Validation passed`                                                                         |
 | skills CLI が skill を見つける           | `npx -y skills@1.9.0 add . --list`                          | skill 1 つ、`goalify`                                                                       |

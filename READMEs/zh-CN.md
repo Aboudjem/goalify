@@ -256,7 +256,7 @@ Receipt: file:///private/tmp/goalify-demo-broken/.goal/RECEIPT-slugify-20261117-
 
 | 说法                        | 命令                                                      | 今天的输出                                                                                |
 | :-------------------------- | :-------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| 所有测试套件都通过          | `make test`                                               | `10/10 suites passed`，然后 `460/460 checks passed`                                       |
+| 所有测试套件都通过          | `make test`                                               | `10/10 suites passed`，然后 `465/465 checks passed`                                       |
 | 回执在两个方向上都说真话    | `make demo`，然后 `python3 examples/demo/run.py --broken` | `VERDICT: VERIFIED (2/2 checks passed)`，然后 `VERDICT: NOT VERIFIED (1/2 checks passed)` |
 | 插件能在 Claude Code 中加载 | `claude plugin validate . --strict`                       | `Validation passed`                                                                       |
 | skills CLI 能找到这个 skill | `npx -y skills@1.9.0 add . --list`                        | 一个 skill，`goalify`                                                                     |
